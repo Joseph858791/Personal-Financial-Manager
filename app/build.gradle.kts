@@ -16,6 +16,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val props = java.util.Properties()
+        val lp = rootProject.file("local.properties")
+        if (lp.exists()) {
+            props.load(java.io.FileInputStream(lp))
+        }
+        val baiduApiKey = props.getProperty("BAIDU_OCR_API_KEY", "")
+        val baiduSecretKey = props.getProperty("BAIDU_OCR_SECRET_KEY", "")
+        buildConfigField("String", "BAIDU_OCR_API_KEY", "\"$baiduApiKey\"")
+        buildConfigField("String", "BAIDU_OCR_SECRET_KEY", "\"$baiduSecretKey\"")
     }
 
     buildTypes {

@@ -31,9 +31,7 @@ class OcrFragment : Fragment() {
         val btnSave = view.findViewById<Button>(R.id.btn_confirm_save)
 
         btnSelect.setOnClickListener {
-            // In a real app, launch camera/gallery intent here.
-            // For now, directly trigger mock scan.
-            viewModel.scanImage("mock_uri")
+            viewModel.scanImage(requireContext(), "mock_uri")
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
@@ -62,6 +60,12 @@ class OcrFragment : Fragment() {
                 etMerchant.setText("")
             } else {
                 Toast.makeText(context, "Invalid Amount", Toast.LENGTH_SHORT).show()
+            }
+        }
+        
+        viewModel.error.observe(viewLifecycleOwner) { err ->
+            if (err != null) {
+                Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
             }
         }
 

@@ -1,9 +1,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.PersonalFinancialManager" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/pfm_primary</item>
+        <item name="colorOnPrimary">@color/pfm_on_primary</item>
+        <item name="colorSecondary">@color/pfm_secondary</item>
+        <item name="colorOnSecondary">@color/pfm_on_secondary</item>
+        <item name="colorTertiary">@color/pfm_tertiary</item>
+        <item name="colorSurface">@color/pfm_surface</item>
+        <item name="colorOnSurface">@color/pfm_on_surface</item>
+        <item name="android:statusBarColor">@color/pfm_primary_dark</item>
+        <item name="android:navigationBarColor">@color/pfm_surface</item>
+        <item name="android:buttonStyle">@style/Widget.PFM.Button</item>
+        <item name="android:textColor">@color/pfm_on_surface</item>
     </style>
 
     <style name="Theme.PersonalFinancialManager" parent="Base.Theme.PersonalFinancialManager" />
+
+    <style name="Widget.PFM.Button" parent="@android:style/Widget.Button">
+        <item name="android:background">@drawable/pfm_button_bg</item>
+        <item name="android:textColor">@color/pfm_on_primary</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
 </resources>

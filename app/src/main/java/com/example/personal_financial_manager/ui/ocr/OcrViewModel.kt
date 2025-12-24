@@ -1,5 +1,6 @@
 package com.example.personal_financial_manager.ui.ocr
 
+import android.content.Context
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -10,7 +11,7 @@ import com.example.personal_financial_manager.data.service.OcrService
 import kotlinx.coroutines.launch
 
 class OcrViewModel(private val repo: AppRepository) : ViewModel() {
-    
+
     private val ocrService = OcrService()
 
     private val _ocrResult = MutableLiveData<OcrService.OcrResult?>()
@@ -19,14 +20,18 @@ class OcrViewModel(private val repo: AppRepository) : ViewModel() {
     private val _isLoading = MutableLiveData<Boolean>(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
-    fun scanImage(uri: String) {
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
+    fun scanImage(context: Context, uri: String) {
         viewModelScope.launch {
             _isLoading.value = true
+            _error.value = null
             try {
-                val result = ocrService.analyzeImage(uri)
+                val result = ocrService.analyzeImage(context.contentResolver, uri)
                 _ocrResult.value = result
             } catch (e: Exception) {
-                // Handle error
+                _error.value = e.message ?: "OCR error"
             } finally {
                 _isLoading.value = false
             }
@@ -39,7 +44,7 @@ class OcrViewModel(private val repo: AppRepository) : ViewModel() {
                 TransactionEntity(
                     amount = amount,
                     type = type,
-                    categoryId = null, // Default or prompt user
+                    categoryId = null,
                     note = note,
                     timestamp = System.currentTimeMillis()
                 )

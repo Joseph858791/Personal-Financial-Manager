@@ -1,7 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="pfm_primary">#4E73DF</color>
-    <color name="pfm_secondary">#1CC88A</color>
-    <color name="pfm_accent">#F6C23E</color>
-    <color name="teal_700">#00796B</color>
+    <color name="pfm_primary">#0E9F6E</color>
+    <color name="pfm_primary_dark">#0B7F58</color>
+    <color name="pfm_on_primary">#FFFFFF</color>
+
+    <color name="pfm_secondary">#F59E0B</color>
+    <color name="pfm_on_secondary">#1F2937</color>
+
+    <color name="pfm_tertiary">#3B82F6</color>
+
+    <color name="pfm_surface">#F8FAFC</color>
+    <color name="pfm_on_surface">#0F172A</color>
 </resources>
