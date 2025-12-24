@@ -47,4 +47,10 @@
         android:layout_height="wrap_content"
         android:text="OCR小票识别" />
 
+    <Button
+        android:id="@+id/btnExport"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Export to Excel" />
+
 </LinearLayout>

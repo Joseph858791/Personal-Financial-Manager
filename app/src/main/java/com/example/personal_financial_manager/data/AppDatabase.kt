@@ -5,6 +5,8 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.personal_financial_manager.data.dao.TransactionDao
+import com.example.personal_financial_manager.data.dao.BudgetDao
+import com.example.personal_financial_manager.data.dao.CategoryDao
 import com.example.personal_financial_manager.data.entity.BudgetEntity
 import com.example.personal_financial_manager.data.entity.CategoryEntity
 import com.example.personal_financial_manager.data.entity.TransactionEntity
@@ -16,6 +18,8 @@ import com.example.personal_financial_manager.data.entity.TransactionEntity
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
+    abstract fun budgetDao(): BudgetDao
+    abstract fun categoryDao(): CategoryDao
 
     companion object {
         @Volatile
