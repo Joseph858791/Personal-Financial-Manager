@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.personal_financial_manager.ui.dashboard.DashboardFragment"
+        android:label="Dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_add"
+            app:destination="@id/addTransactionFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_budget"
+            app:destination="@id/budgetFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_categories"
+            app:destination="@id/categoriesFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_ocr"
+            app:destination="@id/ocrFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addTransactionFragment"
+        android:name="com.example.personal_financial_manager.ui.add.AddTransactionFragment"
+        android:label="Add Transaction" />
+
+    <fragment
+        android:id="@+id/categoriesFragment"
+        android:name="com.example.personal_financial_manager.ui.categories.CategoriesFragment"
+        android:label="Categories" />
+
+    <fragment
+        android:id="@+id/budgetFragment"
+        android:name="com.example.personal_financial_manager.ui.budget.BudgetFragment"
+        android:label="Budget" />
+
+    <fragment
+        android:id="@+id/ocrFragment"
+        android:name="com.example.personal_financial_manager.ui.ocr.OcrFragment"
+        android:label="OCR" />
+
+</navigation>
