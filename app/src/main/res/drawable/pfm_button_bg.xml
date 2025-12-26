@@ -1,0 +1,14 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/pfm_primary_dark">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/pfm_primary" />
+            <corners android:radius="12dp" />
+            <padding
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+        </shape>
+    </item>
+</ripple>
