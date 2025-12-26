@@ -1,3 +1,5 @@
+import java.util.Properties
+import java.io.FileInputStream
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,6 +10,8 @@ android {
     namespace = "com.example.personal_financial_manager"
     compileSdk = 36
 
+    buildFeatures.buildConfig = true
+
     defaultConfig {
         applicationId = "com.example.personal_financial_manager"
         minSdk = 26
@@ -16,10 +20,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        val props = java.util.Properties()
+        val props = Properties()
         val lp = rootProject.file("local.properties")
         if (lp.exists()) {
-            props.load(java.io.FileInputStream(lp))
+            props.load(FileInputStream(lp))
         }
         val baiduApiKey = props.getProperty("BAIDU_OCR_API_KEY", "")
         val baiduSecretKey = props.getProperty("BAIDU_OCR_SECRET_KEY", "")
@@ -45,6 +49,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

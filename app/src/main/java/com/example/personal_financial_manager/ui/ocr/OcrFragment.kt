@@ -13,6 +13,8 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.personal_financial_manager.R
 import com.example.personal_financial_manager.ui.ViewModelFactory
+import androidx.activity.result.contract.ActivityResultContracts
+import android.widget.ImageView
 
 class OcrFragment : Fragment() {
 
@@ -29,9 +31,19 @@ class OcrFragment : Fragment() {
         val etMerchant = view.findViewById<EditText>(R.id.et_merchant)
         val etAmount = view.findViewById<EditText>(R.id.et_amount)
         val btnSave = view.findViewById<Button>(R.id.btn_confirm_save)
+        val imgPreview = view.findViewById<ImageView>(R.id.img_preview)
+
+        val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                imgPreview.setImageURI(uri)
+                viewModel.scanImage(requireContext(), uri.toString())
+            } else {
+                Toast.makeText(context, "未选择图片", Toast.LENGTH_SHORT).show()
+            }
+        }
 
         btnSelect.setOnClickListener {
-            viewModel.scanImage(requireContext(), "mock_uri")
+            pickImage.launch("image/*")
         }
 
         viewModel.isLoading.observe(viewLifecycleOwner) { loading ->
